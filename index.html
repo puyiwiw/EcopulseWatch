@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ECOPULSE WATCH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #a9c8ef;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  .bg-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .blob-top {
+    position: absolute; top: -80px; left: 0; right: 0; height: 256px;
+    background: #1e3a6b; border-radius: 0 0 50% 50%;
+  }
+  .blob-left {
+    position: absolute; top: 40%; left: -40px; width: 60%; height: 30%;
+    background: #6c8fc4; border-radius: 50%; filter: blur(40px); opacity: 0.7;
+  }
+  .blob-right {
+    position: absolute; top: 55%; right: 0; width: 50%; height: 35%;
+    background: #3a5a8c; border-radius: 50%; filter: blur(30px); opacity: 0.6;
+  }
+  .sparkle { position: absolute; color: #f0e4d8; user-select: none; }
+  .s1 { top: 96px; left: 32px; font-size: 72px; opacity: 0.9; transform: rotate(12deg); }
+  .s2 { top: 128px; right: 64px; font-size: 96px; opacity: 0.7; color: #e8d0d0; }
+  .s3 { top: 45%; right: 40px; font-size: 128px; opacity: 0.8; transform: rotate(45deg); }
+  .s4 { top: 60%; left: 48px; font-size: 64px; opacity: 0.6; }
+  .s5 { bottom: 160px; left: 16px; font-size: 56px; opacity: 0.7; color: #e8b8b8; }
+
+  .container {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+  h1.title {
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    font-weight: 800;
+    text-align: center;
+    font-size: 48px;
+    color: #d8ff6b;
+    letter-spacing: 0.05em;
+    text-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    margin-bottom: 32px;
+  }
+  @media (min-width: 768px) { h1.title { font-size: 60px; } }
+
+  .card {
+    border-radius: 24px;
+    background: rgba(184, 208, 238, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 24px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-bottom: 32px;
+  }
+  .card-sensor { background: rgba(108, 143, 196, 0.6); }
+  .card h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    color: #d8ff6b;
+    margin-bottom: 20px;
+  }
+
+  input.field, textarea.field {
+    width: 100%;
+    border-radius: 999px;
+    background: #cfe0f5;
+    border: 2px solid #fff;
+    padding: 12px 20px;
+    color: #1e3a6b;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  textarea.field { border-radius: 20px; resize: vertical; min-height: 80px; }
+  input.field::placeholder, textarea.field::placeholder { color: #c9b89c; }
+  input.field:focus, textarea.field:focus { box-shadow: 0 0 0 2px #fff; }
+
+  .btn {
+    width: 100%;
+    border: none;
+    border-radius: 999px;
+    padding: 16px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .btn-firebase { background: #e6ff8a; color: #1e3a6b; margin-top: 8px; }
+  .btn-firebase:hover { background: #d8ff6b; }
+
+  .btn-mb { margin-bottom: 12px; }
+  .btn-mb:last-child { margin-bottom: 0; }
+  .btn-active { background: #4a5fd1; color: #fff; }
+  .btn-inactive { background: #c8cdd6; color: #7a8290; }
+
+  .sensor-input {
+    width: 160px; text-align: center;
+    border-radius: 999px;
+    background: rgba(207, 224, 245, 0.7);
+    border: 2px solid #fff;
+    padding: 8px 16px;
+    color: #1e3a6b;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 12px;
+  }
+  .sensor-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; }
+  .sensor-value { font-size: 72px; font-weight: 900; color: #d8ff6b; line-height: 1; }
+  .sensor-status { font-size: 24px; font-weight: 700; color: #d8ff6b; }
+  .danger { color: #ef4444 !important; }
+
+  .icon { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+  <div class="bg-decor">
+    <div class="blob-top"></div>
+    <div class="blob-left"></div>
+    <div class="blob-right"></div>
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✦</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">✦</div>
+    <div class="sparkle s5">✦</div>
+  </div>
+
+  <div class="container">
+    <h1 class="title">ECOPULSE WATCH</h1>
+
+    <!-- Cloud Sync -->
+    <section class="card">
+      <h2>Cloud Sync</h2>
+      <input id="apiKey" class="field" type="text" placeholder="API key" />
+      <input id="dbUrl" class="field" type="text" placeholder="Database URL" />
+      <input id="nodePath" class="field" type="text" placeholder="Node Path" />
+      <button id="firebaseBtn" class="btn btn-firebase">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        <span id="firebaseLabel">Connect to Firebase</span>
+      </button>
+    </section>
+
+    <!-- Microbit -->
+    <section class="card">
+      <h2>Microbit</h2>
+      <button id="connectBtn" class="btn btn-mb btn-inactive">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></svg>
+        Connect
+      </button>
+      <button id="disconnectBtn" class="btn btn-mb btn-active">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M17 17v5l-5-5"/><path d="M7 7 17 17"/><path d="m7 7 5-5v10"/></svg>
+        Not Connect
+      </button>
+    </section>
+
+    <!-- Live Sensor Data -->
+    <section class="card card-sensor">
+      <h2>Live Sensor Data</h2>
+      <div class="sensor-wrap">
+        <input id="sensorInput" class="sensor-input" type="number" value="350" />
+        <div id="sensorValue" class="sensor-value">350</div>
+        <div id="sensorStatus" class="sensor-status">(Normal)</div>
+      </div>
+    </section>
+  </div>
+
+<script>
+  // Cloud Sync
+  const apiKey = document.getElementById('apiKey');
+  const dbUrl = document.getElementById('dbUrl');
+  const nodePath = document.getElementById('nodePath');
+  const firebaseBtn = document.getElementById('firebaseBtn');
+  const firebaseLabel = document.getElementById('firebaseLabel');
+  let firebaseConnected = false;
+
+  firebaseBtn.addEventListener('click', () => {
+    if (apiKey.value && dbUrl.value && nodePath.value) {
+      firebaseConnected = true;
+      firebaseLabel.textContent = 'Terhubung';
+    }
+  });
+
+  // Microbit
+  const connectBtn = document.getElementById('connectBtn');
+  const disconnectBtn = document.getElementById('disconnectBtn');
+  let microbitConnected = false;
+
+  function renderMicrobit() {
+    connectBtn.className = 'btn btn-mb ' + (microbitConnected ? 'btn-active' : 'btn-inactive');
+    disconnectBtn.className = 'btn btn-mb ' + (!microbitConnected ? 'btn-active' : 'btn-inactive');
+  }
+  connectBtn.addEventListener('click', () => { microbitConnected = true; renderMicrobit(); });
+  disconnectBtn.addEventListener('click', () => { microbitConnected = false; renderMicrobit(); });
+  renderMicrobit();
+
+  // Live Sensor Data
+  const sensorInput = document.getElementById('sensorInput');
+  const sensorValue = document.getElementById('sensorValue');
+  const sensorStatus = document.getElementById('sensorStatus');
+
+  function renderSensor() {
+    const v = Number(sensorInput.value) || 0;
+    sensorValue.textContent = v;
+    const danger = v >= 500;
+    sensorStatus.textContent = '(' + (danger ? 'Bahaya' : 'Normal') + ')';
+    sensorValue.classList.toggle('danger', danger);
+    sensorStatus.classList.toggle('danger', danger);
+  }
+  sensorInput.addEventListener('input', renderSensor);
+  renderSensor();
+</script>
+</body>
+</html>
